@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot Manipulation without Visual Tokens</title>
+  <meta name="description" content="We show that language models can perform real-world robotic manipulation without consuming visual tokens by translating camera observations into SVG code." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Top Navigation -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">SVG-Manipulation</a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#svg-explorer">SVG Input</a>
+        <a href="#rollouts">Rollouts</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Hero / Paper Header -->
+    <header class="hero container">
+      <h1 class="paper-title">Robot Manipulation without Visual Tokens</h1>
+      <p class="paper-tagline">What if robots could read the world as code?</p>
+
+      <div class="authors-row" aria-label="Authors">
+        <span class="author">Qikang Zhang<sup>1,*</sup></span>
+        <span class="author">Wenhan Tang<sup>2,*</sup></span>
+        <span class="author">Haoyi Zhang<sup>1</sup></span>
+        <span class="author">Junjie Hu<sup>1,&dagger;</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <div class="affiliation-line">
+          <sup>1</sup> EAR Lab, School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen
+        </div>
+        <div class="affiliation-line">
+          <sup>2</sup> School of Advanced Manufacturing and Robotics, Peking University
+        </div>
+        <div class="author-notes">
+          <span><sup>*</sup> Equal contribution</span>
+          <span class="dot">&middot;</span>
+          <span><sup>&dagger;</sup> Corresponding author</span>
+        </div>
+      </div>
+
+      <div class="action-pills">
+        <a class="pill pill-primary" href="#rollouts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Rollout Videos
+        </a>
+        <a class="pill" href="#svg-explorer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          Live SVG Inputs
+        </a>
+        <span class="pill pill-disabled" title="Paper PDF coming soon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          Paper (Coming Soon)
+        </span>
+        <span class="pill pill-disabled" title="Code release coming soon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          Code (Coming Soon)
+        </span>
+      </div>
+    </header>
+
+    <!-- Teaser Figure (Code as Policies / VoxPoser style) -->
+    <section class="section container-wide">
+      <figure class="teaser-card">
+        <div class="teaser-split">
+          <!-- Left: Core Concept -->
+          <div class="teaser-left">
+            <div class="teaser-pane-header">
+              <span class="teaser-pane-tag">Core Concept</span>
+              <span class="teaser-pane-sub">Zero Visual Tokens</span>
+            </div>
+
+            <div class="concept-prompt">
+              <span class="cp-label">Task</span>
+              <span class="cp-text">&ldquo;Align three inverted cups into a straight line, 100&nbsp;mm apart.&rdquo;</span>
+            </div>
+
+            <div class="concept-stage concept-vision-row">
+              <div class="cv-thumb">
+                <img src="assets/frames/step_01_ex00/ego_rgb.jpg" alt="Raw camera RGB frame" />
+                <span class="cv-caption">RGB Frame <em>(not sent)</em></span>
+              </div>
+              <div class="cv-arrow">
+                <span class="cv-arrow-pill mono">img2svg</span>
+                <span class="cv-arrow-glyph">&rarr;</span>
+              </div>
+              <div class="cv-thumb cv-thumb-accent">
+                <img src="assets/frames/step_01_ex00/ego_render.png" alt="Rendered SVG scene" />
+                <span class="cv-caption">Vectorized Scene</span>
+              </div>
+            </div>
+
+            <div class="concept-code">
+              <div class="cc-head">
+                <span class="mono">&lt;svg viewBox="0 0 1024 1024"&gt;</span>
+                <span class="cc-pill">LLM&rsquo;s &ldquo;Native Language&rdquo;</span>
+              </div>
+              <pre><code><span class="tok-tag">&lt;g</span> <span class="tok-attr">id</span>=<span class="tok-val">"purple_cup"</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;path</span> <span class="tok-attr">d</span>=<span class="tok-val">"M215 380 C248 342..."</span> <span class="tok-attr">fill</span>=<span class="tok-val">"#7c7399"</span>/<span class="tok-tag">&gt;&lt;/g&gt;</span>
+<span class="tok-tag">&lt;g</span> <span class="tok-attr">id</span>=<span class="tok-val">"pink_cup"</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;path</span> <span class="tok-attr">d</span>=<span class="tok-val">"M598 148 C635 135..."</span> <span class="tok-attr">fill</span>=<span class="tok-val">"#c77b96"</span>/<span class="tok-tag">&gt;&lt;/g&gt;</span>
+<span class="tok-tag">&lt;g</span> <span class="tok-attr">id</span>=<span class="tok-val">"cyan_cup"</span><span class="tok-tag">&gt;</span><span class="tok-tag">&lt;path</span> <span class="tok-attr">d</span>=<span class="tok-val">"M835 552 C889 514..."</span> <span class="tok-attr">fill</span>=<span class="tok-val">"#14869e"</span>/<span class="tok-tag">&gt;&lt;/g&gt;</span></code></pre>
+            </div>
+
+            <div class="concept-down-arrow">
+              <span class="cda-line"></span>
+              <span class="cda-pill">Text-Only Reasoning LLM &rarr; Direct 6-DoF Control</span>
+              <span class="cda-line"></span>
+            </div>
+
+            <div class="concept-action mono">
+              <span class="ca-fn">move</span>(pose=[<span class="ca-num">0.318, -0.284, 0.069, -2.52, 0.05, -2.33</span>], gripper=<span class="ca-num">1.0</span>)
+            </div>
+          </div>
+
+          <!-- Right: Real-World Capabilities -->
+          <div class="teaser-right">
+            <div class="teaser-pane-header">
+              <span class="teaser-pane-tag teaser-pane-tag-dark">Real-World Capabilities</span>
+              <span class="teaser-pane-sub">Single-Arm AgileX Platform</span>
+            </div>
+
+            <div class="cap-grid">
+              <div class="cap-item">
+                <div class="cap-img-wrap">
+                  <img src="assets/teaser/cap_pnp.png" alt="Pick and place blue cup into yellow plate" />
+                  <span class="cap-badge">Pick &amp; Place</span>
+                </div>
+                <p>Place the blue cup into the yellow plate</p>
+              </div>
+
+              <div class="cap-item">
+                <div class="cap-img-wrap">
+                  <img src="assets/teaser/cap_stack.png" alt="Multi-stage three-cup stacking" />
+                  <span class="cap-badge">Multi-Stage Stacking</span>
+                </div>
+                <p>Stack three cups in blue &rarr; green &rarr; yellow order</p>
+              </div>
+
+              <div class="cap-item">
+                <div class="cap-img-wrap">
+                  <img src="assets/teaser/cap_grasp.jpg" alt="Closed-loop grasping via dual-view SVG" />
+                  <span class="cap-badge">Closed-Loop Control</span>
+                </div>
+                <p>Iterative grasping &amp; pose refinement from SVG</p>
+              </div>
+
+              <div class="cap-item">
+                <div class="cap-img-wrap">
+                  <img src="assets/teaser/cap_align.jpg" alt="Precision three-cup alignment with 100mm spacing" />
+                  <span class="cap-badge cap-badge-accent">Precision Alignment</span>
+                </div>
+                <p>Align 3 inverted cups collinearly (100&nbsp;mm spacing)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="teaser-caption">
+          <strong>Figure 1. Reading the world as code.</strong> <em>Left:</em> An off-the-shelf image-to-SVG model translates raw camera observations into structured vector scene code, allowing a text-only LLM to perform spatial reasoning and emit direct 6-DoF robot actions without consuming any visual tokens. <em>Right:</em> Real-world manipulation tasks executed on a single-arm AgileX platform using SVG observations.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="section container">
+      <div class="section-header">
+        <h2>Abstract</h2>
+      </div>
+      <div class="abstract-card">
+        <p>
+          We show that language models can perform real-world robotic manipulation without consuming visual tokens. Taking SVG code as a &ldquo;native language&rdquo; of large language models, we utilize an off-the-shelf image-to-SVG model to enable LLMs to reason about the physical world and directly control the robot.
+        </p>
+      </div>
+    </section>
+
+    <!-- Method Placeholder -->
+    <section id="method" class="section container">
+      <div class="section-header">
+        <h2>Method</h2>
+      </div>
+      <div class="placeholder-card method-placeholder">
+        <div class="placeholder-badge">Method Architecture &middot; Placeholder</div>
+        <div class="placeholder-grid">
+          <div class="pg-item">
+            <div class="pg-step">01</div>
+            <h4>Multi-View Capture</h4>
+            <p>Synchronized external ego-camera and wrist-camera RGB frames are captured on the single-arm AgileX platform.</p>
+          </div>
+          <div class="pg-item">
+            <div class="pg-step">02</div>
+            <h4>Image-to-SVG Translation</h4>
+            <p>Each camera view is converted in parallel into structured vector scene code (<code>&lt;svg&gt;</code>) via an off-the-shelf img2svg model.</p>
+          </div>
+          <div class="pg-item">
+            <div class="pg-step">03</div>
+            <h4>Text-Only Action Generation</h4>
+            <p>A reasoning LLM consumes solely the SVG text and proprioceptive state&mdash;zero visual tokens&mdash;to emit 6-DoF end-effector tool calls.</p>
+          </div>
+        </div>
+        <p class="placeholder-caption">
+          <strong>Figure 2 (Placeholder):</strong> System pipeline diagram to be inserted here.
+        </p>
+      </div>
+    </section>
+
+    <!-- Real-World Experiments -->
+    <section id="experiments" class="section container">
+      <div class="section-header">
+        <h2>Real-World Experiments</h2>
+        <p class="section-subtitle">
+          <strong>Task: Three-Cup Precision Alignment.</strong> Arrange three inverted cups on a tabletop into a single horizontal straight line (along the ego-camera left&ndash;right axis) with a target inter-cup edge spacing of <strong>100&nbsp;mm</strong> (<code>&Delta;x = 0&nbsp;mm</code>) and collinear alignment (<code>&Delta;y = 0&nbsp;mm</code>). Both baselines use the identical single-arm AgileX hardware, dual-camera setup, and DeepSeek <code>v4.1 flash</code> (medium reasoning) policy loop; only the observation modality differs (raw RGB images vs. SVG code).
+        </p>
+      </div>
+
+      <!-- Key Highlights Strip -->
+      <div class="kpi-strip kpi-strip-4">
+        <div class="kpi-card">
+          <div class="kpi-value">4 / 5</div>
+          <div class="kpi-label">SVG Success Rate</div>
+          <div class="kpi-delta positive">vs. 1 / 5 with RGB</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">7.5 mm</div>
+          <div class="kpi-label">Median X-Axis Error</div>
+          <div class="kpi-delta positive">12.1&times; lower than RGB (90.5 mm)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">34.6</div>
+          <div class="kpi-label">Mean NFE (API Calls)</div>
+          <div class="kpi-delta positive">40% fewer than RGB (57.4)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">14.4 min</div>
+          <div class="kpi-label">Mean Task Duration</div>
+          <div class="kpi-delta positive">42% faster than RGB (24.8 min)</div>
+        </div>
+      </div>
+
+      <!-- Main Academic Table -->
+      <div class="table-card">
+        <div class="table-caption">
+          <strong>Table 1.</strong> Real-world comparison on the <em>Three-Cup Alignment (100&nbsp;mm spacing)</em> task across 5 trials per method. Spatial errors are reported as median (IQR) due to failure outliers; NFE (LLM API calls) and Time (total rollout duration in minutes) are reported as mean &plusmn; std.
+        </div>
+        <div class="table-wrap">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th class="col-method">Method</th>
+                <th>S/T &uarr;</th>
+                <th>X-Axis Error (mm) &darr;</th>
+                <th>Y-Axis Error (mm) &darr;</th>
+                <th>NFE &darr;</th>
+                <th>Time (min) &darr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-method">RGB</td>
+                <td class="mono">1 / 5</td>
+                <td class="mono">90.5 <span class="std">(86.5&ndash;97.0)</span></td>
+                <td class="mono">52.0 <span class="std">(40.0&ndash;258.0)</span></td>
+                <td class="mono">57.4 <span class="std">&plusmn; 19.2</span></td>
+                <td class="mono">24.8 <span class="std">&plusmn; 5.5</span></td>
+              </tr>
+              <tr class="row-ours">
+                <td class="col-method">
+                  <span class="ours-label">SVG <span class="ours-tag">Ours</span></span>
+                </td>
+                <td class="mono best">4 / 5</td>
+                <td class="mono best">7.5 <span class="std">(6.5&ndash;8.5)</span></td>
+                <td class="mono best">6.0 <span class="std">(3.0&ndash;11.0)</span></td>
+                <td class="mono best">34.6 <span class="std">&plusmn; 4.8</span></td>
+                <td class="mono best">14.4 <span class="std">&plusmn; 3.2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footnote">
+          X-Axis Error measures the per-trial mean absolute deviation of the two adjacent inter-cup edge gaps from the 100&nbsp;mm target; Y-Axis Error measures the collinearity deviation of the three cup centers from a straight line (0&nbsp;mm optimal). Both error columns report median (Q1&ndash;Q3 interquartile range).
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-Time SVG Input Explorer -->
+    <section id="svg-explorer" class="section container-wide">
+      <div class="section-header container-narrow-align">
+        <h2>Real-Time LLM Observations: RGB &rarr; SVG Code</h2>
+        <p class="section-subtitle">
+          Inspect the exact observations across a real-world rollout . At every step, raw RGB frames are converted into structured SVG source code; <strong>only the SVG text</strong> is passed to the language model.
+        </p>
+      </div>
+
+      <div class="explorer-shell">
+        <!-- Controls Bar -->
+        <div class="explorer-controls">
+          <div class="step-pills" id="step-pills" role="tablist" aria-label="Rollout steps">
+            <!-- Populated by script.js -->
+          </div>
+          <div class="camera-toggle" role="group" aria-label="Camera view">
+            <button type="button" class="cam-btn active" data-cam="ego">Ego Camera</button>
+            <button type="button" class="cam-btn" data-cam="wrist">Wrist Camera</button>
+          </div>
+        </div>
+
+        <!-- 3-Column Visual + Code Inspector -->
+        <div class="explorer-grid">
+          <div class="exp-panel">
+            <div class="exp-panel-head">
+              <span class="exp-title">1. Raw Camera Frame</span>
+              <span class="exp-badge badge-muted">Not sent to LLM</span>
+            </div>
+            <div class="exp-media">
+              <img id="exp-rgb-img" src="assets/frames/step_01_ex00/ego_rgb.jpg" alt="Raw camera RGB frame" />
+            </div>
+          </div>
+
+          <div class="exp-panel">
+            <div class="exp-panel-head">
+              <span class="exp-title">2. Rendered SVG</span>
+              <span class="exp-badge badge-accent">Vectorized Scene</span>
+            </div>
+            <div class="exp-media">
+              <img id="exp-render-img" src="assets/frames/step_01_ex00/ego_render.png" alt="Rendered SVG visualization" />
+            </div>
+          </div>
+
+          <div class="exp-panel exp-panel-code">
+            <div class="exp-panel-head">
+              <span class="exp-title">3. Exact SVG Source Code</span>
+              <div class="code-actions">
+                <span id="exp-code-meta" class="code-meta">101 lines &middot; 6.6 KB</span>
+                <button type="button" id="copy-svg-btn" class="copy-btn">Copy SVG</button>
+              </div>
+            </div>
+            <div class="code-scroll">
+              <pre><code id="exp-svg-code"></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- LLM Action Output Strip -->
+        <div class="action-strip">
+          <div class="action-strip-label">
+            <span class="pulse-dot"></span>
+            LLM Output at <span id="exp-call-id" class="mono">Call #1 / 37</span>
+          </div>
+          <div class="action-strip-call">
+            <span id="exp-tool-name" class="tool-badge">move</span>
+            <code id="exp-tool-args" class="tool-args"></code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sped-Up Rollout Videos (Last 3 SVG Trials) -->
+    <section id="rollouts" class="section container-wide">
+      <div class="section-header container-narrow-align">
+        <h2>Real-World SVG Rollout Videos</h2>
+        <p class="section-subtitle">
+          The last three SVG rollouts on the <em>Three-Cup Alignment</em> task, accelerated <strong>16&times;</strong> with synchronized Ego (left) and Wrist (right) views.
+        </p>
+      </div>
+
+      <div class="videos-grid">
+        <!-- Video 1: Trial 3 -->
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="assets/videos/svg_rollout_1_poster.jpg">
+              <source src="assets/videos/svg_rollout_1_16x.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <h3>SVG Rollout #3</h3>
+              <div class="video-badges">
+                <span class="speed-tag mono">16&times;</span>
+                <span class="run-tag mono">172839-2d0ce</span>
+              </div>
+            </div>
+            <div class="video-stats">
+              <span><strong>30</strong> NFE</span>
+              <span class="dot">&middot;</span>
+              <span><strong>12.2 min</strong> real time</span>
+              <span class="dot">&middot;</span>
+              <span>45.6s clip</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 2: Trial 4 -->
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="assets/videos/svg_rollout_2_poster.jpg">
+              <source src="assets/videos/svg_rollout_2_16x.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <h3>SVG Rollout #4</h3>
+              <div class="video-badges">
+                <span class="speed-tag mono">16&times;</span>
+                <span class="run-tag mono">174901-b51b4</span>
+              </div>
+            </div>
+            <div class="video-stats">
+              <span><strong>37</strong> NFE</span>
+              <span class="dot">&middot;</span>
+              <span><strong>15.3 min</strong> real time</span>
+              <span class="dot">&middot;</span>
+              <span>57.5s clip</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Video 3: Trial 5 -->
+        <article class="video-card">
+          <div class="video-frame">
+            <video controls playsinline preload="metadata" poster="assets/videos/svg_rollout_3_poster.jpg">
+              <source src="assets/videos/svg_rollout_3_16x.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-meta">
+            <div class="video-meta-top">
+              <h3>SVG Rollout #5</h3>
+              <div class="video-badges">
+                <span class="speed-tag mono">16&times;</span>
+                <span class="run-tag mono">195246-44a03</span>
+              </div>
+            </div>
+            <div class="video-stats">
+              <span><strong>37</strong> NFE</span>
+              <span class="dot">&middot;</span>
+              <span><strong>17.8 min</strong> real time</span>
+              <span class="dot">&middot;</span>
+              <span>66.8s clip</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section id="bibtex" class="section container">
+      <div class="section-header">
+        <h2>BibTeX</h2>
+      </div>
+      <div class="bibtex-card">
+        <button type="button" id="copy-bibtex-btn" class="copy-btn bibtex-copy">Copy</button>
+        <pre><code id="bibtex-code">@article{zhang2026svgmanipulation,
+  title   = {Robot Manipulation without Visual Tokens},
+  author  = {Zhang, Qikang and Tang, Wenhan and Zhang, Haoyi and Hu, Junjie},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>EAR Lab, School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen &middot; School of Advanced Manufacturing and Robotics, Peking University</p>
+    </div>
+  </footer>
+
+  <script src="assets/frames/frames_data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

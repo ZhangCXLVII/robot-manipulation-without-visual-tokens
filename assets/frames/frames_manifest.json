@@ -1,0 +1,158 @@
+[
+  {
+    "step": 1,
+    "exchange": 0,
+    "total_exchanges": 37,
+    "run_id": "task-20261204-195246-44a03",
+    "tool_name": "move",
+    "tool_args": "{\"targets\": [{\"arm\": \"arm_a\", \"pose\": [0.27001, -0.29931, 0.32014, -3.10639, 0.0, -2.33303]}], \"profile\": \"standard\", \"max_steps\": 6, \"position_tolerance_m\": 0.01, \"orientation_tolerance_rad\": 0.05}",
+    "views": {
+      "ego": {
+        "rgb": "step_01_ex00/ego_rgb.jpg",
+        "render": "step_01_ex00/ego_render.png",
+        "svg": "step_01_ex00/ego.svg",
+        "svg_chars": 6643,
+        "svg_lines": 101,
+        "render_ok": true
+      },
+      "wrist": {
+        "rgb": "step_01_ex00/wrist_rgb.jpg",
+        "render": "step_01_ex00/wrist_render.png",
+        "svg": "step_01_ex00/wrist.svg",
+        "svg_chars": 9406,
+        "svg_lines": 130,
+        "render_ok": true
+      }
+    }
+  },
+  {
+    "step": 2,
+    "exchange": 7,
+    "total_exchanges": 37,
+    "run_id": "task-20261204-195246-44a03",
+    "tool_name": "move",
+    "tool_args": "{\"max_steps\": 6, \"orientation_tolerance_rad\": 0.08, \"position_tolerance_m\": 0.006, \"profile\": \"standard\", \"targets\": [{\"arm\": \"arm_a\", \"gripper\": 0, \"pose\": [0.31758, -0.05155, 0.1001, -2.52099, 0.05219, -2.32699]}]}",
+    "views": {
+      "ego": {
+        "rgb": "step_02_ex07/ego_rgb.jpg",
+        "render": "step_02_ex07/ego_render.png",
+        "svg": "step_02_ex07/ego.svg",
+        "svg_chars": 9125,
+        "svg_lines": 140,
+        "render_ok": true
+      },
+      "wrist": {
+        "rgb": "step_02_ex07/wrist_rgb.jpg",
+        "render": "step_02_ex07/wrist_render.png",
+        "svg": "step_02_ex07/wrist.svg",
+        "svg_chars": 6896,
+        "svg_lines": 110,
+        "render_ok": true
+      }
+    }
+  },
+  {
+    "step": 3,
+    "exchange": 14,
+    "total_exchanges": 37,
+    "run_id": "task-20261204-195246-44a03",
+    "tool_name": "move",
+    "tool_args": "{\"max_steps\": 6, \"orientation_tolerance_rad\": 0.08, \"position_tolerance_m\": 0.006, \"profile\": \"standard\", \"targets\": [{\"arm\": \"arm_a\", \"gripper\": 1.0, \"pose\": [0.30994, -0.09492, 0.07058, -2.52122, 0.05285, -2.32672]}]}",
+    "views": {
+      "ego": {
+        "rgb": "step_03_ex14/ego_rgb.jpg",
+        "render": "step_03_ex14/ego_render.png",
+        "svg": "step_03_ex14/ego.svg",
+        "svg_chars": 11258,
+        "svg_lines": 163,
+        "render_ok": true
+      },
+      "wrist": {
+        "rgb": "step_03_ex14/wrist_rgb.jpg",
+        "render": "step_03_ex14/wrist_render.png",
+        "svg": "step_03_ex14/wrist.svg",
+        "svg_chars": 7832,
+        "svg_lines": 117,
+        "render_ok": true
+      }
+    }
+  },
+  {
+    "step": 4,
+    "exchange": 22,
+    "total_exchanges": 37,
+    "run_id": "task-20261204-195246-44a03",
+    "tool_name": "move",
+    "tool_args": "{\"max_steps\": 6, \"orientation_tolerance_rad\": 0.08, \"position_tolerance_m\": 0.006, \"profile\": \"standard\", \"targets\": [{\"arm\": \"arm_a\", \"gripper\": 1.0, \"pose\": [0.31766, -0.28366, 0.06927, -2.52409, 0.05277, -2.32817]}]}",
+    "views": {
+      "ego": {
+        "rgb": "step_04_ex22/ego_rgb.jpg",
+        "render": "step_04_ex22/ego_render.png",
+        "svg": "step_04_ex22/ego.svg",
+        "svg_chars": 12340,
+        "svg_lines": 185,
+        "render_ok": true
+      },
+      "wrist": {
+        "rgb": "step_04_ex22/wrist_rgb.jpg",
+        "render": "step_04_ex22/wrist_render.png",
+        "svg": "step_04_ex22/wrist.svg",
+        "svg_chars": 6573,
+        "svg_lines": 109,
+        "render_ok": true
+      }
+    }
+  },
+  {
+    "step": 5,
+    "exchange": 29,
+    "total_exchanges": 37,
+    "run_id": "task-20261204-195246-44a03",
+    "tool_name": "move",
+    "tool_args": "{\"max_steps\": 12, \"orientation_tolerance_rad\": 0.08, \"position_tolerance_m\": 0.006, \"profile\": \"standard\", \"targets\": [{\"arm\": \"arm_a\", \"pose\": [0.318, -0.4744, 0.07028, -2.52467, 0.05385, -2.32946]}]}",
+    "views": {
+      "ego": {
+        "rgb": "step_05_ex29/ego_rgb.jpg",
+        "render": "step_05_ex29/ego_render.png",
+        "svg": "step_05_ex29/ego.svg",
+        "svg_chars": 7936,
+        "svg_lines": 126,
+        "render_ok": true
+      },
+      "wrist": {
+        "rgb": "step_05_ex29/wrist_rgb.jpg",
+        "render": "step_05_ex29/wrist_render.png",
+        "svg": "step_05_ex29/wrist.svg",
+        "svg_chars": 6675,
+        "svg_lines": 100,
+        "render_ok": true
+      }
+    }
+  },
+  {
+    "step": 6,
+    "exchange": 36,
+    "total_exchanges": 37,
+    "run_id": "task-20261204-195246-44a03",
+    "tool_name": "finish",
+    "tool_args": "{\"status\": \"success\", \"summary\": \"Arranged the three upside-down cups into a single row along the ego camera's left-right direction.\\n\\nProcedure: kept one comfortable wrist branch throughout (the near-vertical reorientation was rejected by",
+    "views": {
+      "ego": {
+        "rgb": "step_06_ex36/ego_rgb.jpg",
+        "render": "step_06_ex36/ego_render.png",
+        "svg": "step_06_ex36/ego.svg",
+        "svg_chars": 9630,
+        "svg_lines": 152,
+        "render_ok": true
+      },
+      "wrist": {
+        "rgb": "step_06_ex36/wrist_rgb.jpg",
+        "render": "step_06_ex36/wrist_render.png",
+        "svg": "step_06_ex36/wrist.svg",
+        "svg_chars": 9438,
+        "svg_lines": 137,
+        "render_ok": true
+      }
+    }
+  }
+]

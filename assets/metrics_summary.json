@@ -1,0 +1,104 @@
+{
+  "rgb": {
+    "mode": "rgb",
+    "n": 5,
+    "nfe_mean": 57.4,
+    "nfe_std": 19.2,
+    "time_min_mean": 24.81,
+    "time_min_std": 5.5,
+    "runs": [
+      {
+        "run_id": "task-20261204-204236-8f581",
+        "episode": "episode-20261204-204236-5c45",
+        "nfe": 47,
+        "rec_s": 1317.8,
+        "wall_s": 1313.5,
+        "time_min": 21.96
+      },
+      {
+        "run_id": "task-20261204-211631-56e38",
+        "episode": "episode-20261204-211631-2057",
+        "nfe": 32,
+        "rec_s": 1192.2,
+        "wall_s": null,
+        "time_min": 19.87
+      },
+      {
+        "run_id": "task-20261204-213927-1040a",
+        "episode": "episode-20261204-213927-30bb",
+        "nfe": 57,
+        "rec_s": 1410.8,
+        "wall_s": 1405.5,
+        "time_min": 23.51
+      },
+      {
+        "run_id": "task-20261204-221332-eace5",
+        "episode": "episode-20261204-221332-fefc",
+        "nfe": 70,
+        "rec_s": 1474.6,
+        "wall_s": null,
+        "time_min": 24.58
+      },
+      {
+        "run_id": "task-20261204-224229-ffe24",
+        "episode": "episode-20261204-224229-9879",
+        "nfe": 81,
+        "rec_s": 2047.2,
+        "wall_s": null,
+        "time_min": 34.12
+      }
+    ],
+    "success_rate": "1/5"
+  },
+  "svg": {
+    "mode": "svg",
+    "n": 5,
+    "nfe_mean": 34.6,
+    "nfe_std": 4.8,
+    "time_min_mean": 14.4,
+    "time_min_std": 3.15,
+    "runs": [
+      {
+        "run_id": "task-20261204-161922-6cc38",
+        "episode": "episode-20261204-161922-afc5",
+        "nfe": 40,
+        "rec_s": 993.0,
+        "wall_s": 989.2,
+        "time_min": 16.55
+      },
+      {
+        "run_id": "task-20261204-171159-efb71",
+        "episode": "episode-20261204-171159-ba76",
+        "nfe": 29,
+        "rec_s": 612.0,
+        "wall_s": 607.4,
+        "time_min": 10.2
+      },
+      {
+        "run_id": "task-20261204-172839-2d0ce",
+        "episode": "episode-20261204-172839-f326",
+        "nfe": 30,
+        "rec_s": 729.6,
+        "wall_s": 725.2,
+        "time_min": 12.16
+      },
+      {
+        "run_id": "task-20261204-174901-b51b4",
+        "episode": "episode-20261204-174901-3227",
+        "nfe": 37,
+        "rec_s": 918.8,
+        "wall_s": 914.4,
+        "time_min": 15.31
+      },
+      {
+        "run_id": "task-20261204-195246-44a03",
+        "episode": "episode-20261204-195246-6056",
+        "nfe": 37,
+        "rec_s": 1067.6,
+        "wall_s": 1063.8,
+        "time_min": 17.79
+      }
+    ],
+    "success_rate": "4/5"
+  }
+}

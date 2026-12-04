@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a4a79e"/>
+      <stop offset=".48" stop-color="#b0b1a9"/>
+      <stop offset="1" stop-color="#a7a9a4"/>
+    </linearGradient>
+    <radialGradient id="wallLight" cx=".56" cy=".48" r=".67">
+      <stop offset="0" stop-color="#c2bdb5" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#b4b5ad" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="soapSide" x1="0" y1="0" x2="1" y2=".4">
+      <stop offset="0" stop-color="#2c8b9a"/>
+      <stop offset=".5" stop-color="#4395a0"/>
+      <stop offset="1" stop-color="#5e9ca3"/>
+    </linearGradient>
+    <linearGradient id="soapFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#298c9b"/>
+      <stop offset=".47" stop-color="#258b97"/>
+      <stop offset="1" stop-color="#057585"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".5">
+      <stop offset="0" stop-color="#3e9ba9"/>
+      <stop offset=".5" stop-color="#31878f"/>
+      <stop offset="1" stop-color="#006675"/>
+    </linearGradient>
+    <radialGradient id="water" cx=".5" cy=".42" r=".65">
+      <stop offset="0" stop-color="#1b8290"/>
+      <stop offset=".65" stop-color="#218391"/>
+      <stop offset="1" stop-color="#147b88"/>
+    </radialGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#182b22"/>
+      <stop offset=".55" stop-color="#24372b"/>
+      <stop offset="1" stop-color="#111f18"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#b77e92"/>
+      <stop offset=".5" stop-color="#b17b8d"/>
+      <stop offset="1" stop-color="#a87586"/>
+    </linearGradient>
+    <filter id="softShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <pattern id="grain" width="19" height="15" patternUnits="userSpaceOnUse" x="0" y="128">
+      <path d="M2 4H4M13 11H14M6 13H7" stroke="#6a8e8b" opacity=".12" stroke-width="1"/>
+      <path d="M9 2H10M17 6H18M2 11H3" stroke="#e0dfd4" opacity=".14" stroke-width="1"/>
+    </pattern>
+    <pattern id="railLines" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="matrix(0.898794046299167 -0.438371146789077 0.438371146789077 0.898794046299167 -56 13)" x="0" y="128">
+      <path d="M0 2H15" stroke="#7b8c6b" opacity=".14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <g id="background">
+    <path fill="url(#wall)" d="M0 128H1024V896H0Z"/>
+    <path fill="url(#wallLight)" d="M0 128H1024V896H0Z"/>
+    <path d="M0 702C186 668 297 587 433 533S717 425 1024 356V896H0Z" fill="#b8b9b0" opacity=".13"/>
+    <path d="M0 128H1024V896H0Z" fill="url(#grain)"/>
+    <path d="M158 149 162 151M866 506H870" stroke="#777f76" opacity=".3" stroke-width="2"/>
+  </g>
+  <g id="cast-shadows">
+    <path d="M418 678C446 612 501 557 574 531L623 508C591 574 576 619 587 678L619 777 439 823Z" fill="#737f7a" opacity=".23" filter="url(#softShadow)"/>
+    <path d="M649 589C704 570 759 557 815 538L1024 442V508L777 614 683 638Z" fill="#919792" opacity=".19" filter="url(#softShadow)"/>
+    <path d="M145 783C188 774 218 809 228 862L209 896H0V853Z" fill="#858b80" opacity=".23" filter="url(#softShadow)"/>
+  </g>
+  <g id="left-hand">
+    <path d="M0 843C30 826 70 804 105 787 128 774 151 774 169 785 192 798 207 823 209 847 211 866 201 885 190 896H0Z" fill="url(#pink)"/>
+    <path d="M0 851C51 823 105 794 139 785 162 779 179 791 192 811" fill="none" stroke="#c58c9d" opacity=".24" stroke-width="4"/>
+    <path d="M0 875C28 868 45 879 55 896H0Z" fill="#ba8393"/>
+    <path d="M0 885 13 890 15 896H0Z" fill="#d29ba7" opacity=".55"/>
+  </g>
+  <g id="soap-dish">
+    <path d="M339 896C333 858 337 811 352 770 367 725 399 685 435 659 465 638 497 627 527 631 561 634 589 657 610 689 631 721 638 764 631 806 629 838 623 870 610 896Z" fill="url(#soapSide)"/>
+    <path d="M399 695C435 663 478 646 516 649 559 653 593 681 612 719" fill="none" stroke="#6ba5aa" opacity=".18" stroke-width="6"/>
+    <path d="M333 877C335 815 358 764 395 730 425 702 463 687 501 689 546 689 582 715 606 755 623 785 629 832 621 868L608 896H339Z" fill="url(#rim)"/>
+    <path d="M358 896C346 864 350 819 367 785 386 742 418 717 459 710 495 704 529 713 555 738 589 768 606 811 602 853 602 870 597 883 591 896Z" fill="url(#soapFace)"/>
+    <path d="M361 896C346 860 352 815 369 781 388 742 420 717 461 710 499 704 531 717 557 740 587 770 604 815 599 853" fill="none" stroke="#126e7d" opacity=".65" stroke-width="3"/>
+    <path d="M384 796C401 757 433 736 469 734 506 732 540 759 557 794 574 828 574 864 559 896H388C373 864 369 830 384 796Z" fill="#258b97" opacity=".25"/>
+    <path d="M429 802C442 777 465 764 486 768 514 772 531 798 531 826 531 853 514 879 484 883 454 887 427 868 422 841 418 828 422 813 429 802Z" fill="url(#water)" opacity=".78"/>
+    <path d="M433 809C442 789 459 781 476 781" fill="none" stroke="#5aa6ad" opacity=".15" stroke-width="6"/>
+    <path d="M510 768 518 774M514 791 503 796M486 806 480 813M469 815 463 819M476 830 467 832" fill="none" stroke="#b0d5d5" stroke-linecap="round" opacity=".65" stroke-width="4"/>
+    <path d="M425 736 431 734M437 732 442 734M427 740 433 742M425 749 433 751M437 742 444 745M442 734 446 736M435 755 429 757" fill="none" stroke="#c1d7d3" stroke-linecap="round" opacity=".47" stroke-width="4"/>
+    <path d="M516 649 518 655M523 651 525 657M531 655 533 659" stroke="#387f87" opacity=".35" stroke-width="2"/>
+    <path d="M595 751 599 757M606 779 608 787" stroke="#a0c4c2" opacity=".26" stroke-width="3"/>
+  </g>
+  <g id="foreground-rails">
+    <path d="M198 896 309 777 329 774 341 802 337 896Z" fill="url(#rail)"/>
+    <path d="M207 896 311 781 322 783 233 896Z" fill="#334333" opacity=".5"/>
+    <path d="M235 896 329 800 331 896Z" fill="url(#railLines)"/>
+    <path d="M316 785 329 783 335 802 318 885" fill="none" stroke="#0f2018" opacity=".55" stroke-width="4"/>
+    <path d="M629 896 631 785 642 770 661 768 745 896Z" fill="url(#rail)"/>
+    <path d="M638 896 640 789 649 777 727 896Z" fill="#27392b"/>
+    <path d="M653 791 713 896H736L661 789Z" fill="#1a2a20"/>
+    <path d="M636 789 638 896" stroke="#0c1c15" stroke-width="6"/>
+    <path d="M653 806 698 896M659 800 719 896" fill="none" stroke="#526044" opacity=".25" stroke-width="2"/>
+    <path d="M661 768 745 896H734L657 774Z" fill="#1b2920" opacity=".65"/>
+  </g>
+</svg>

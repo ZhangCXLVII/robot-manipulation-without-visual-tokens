@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "svg_rollout_1",
+    "run_id": "task-20261204-172839-2d0ce",
+    "episode": "episode-20261204-172839-f326",
+    "title": "Trial 3 (12.2 min \u00b7 30 NFE)",
+    "real_duration_s": 729.6,
+    "video_duration_s": 45.6,
+    "speedup": "16x",
+    "width": 962,
+    "height": 396,
+    "fps": 20,
+    "bytes": 3010381,
+    "encode_s": 10.4
+  },
+  {
+    "slug": "svg_rollout_2",
+    "run_id": "task-20261204-174901-b51b4",
+    "episode": "episode-20261204-174901-3227",
+    "title": "Trial 4 (15.3 min \u00b7 37 NFE)",
+    "real_duration_s": 918.8,
+    "video_duration_s": 57.5,
+    "speedup": "16x",
+    "width": 962,
+    "height": 396,
+    "fps": 20,
+    "bytes": 3753738,
+    "encode_s": 13.0
+  },
+  {
+    "slug": "svg_rollout_3",
+    "run_id": "task-20261204-195246-44a03",
+    "episode": "episode-20261204-195246-6056",
+    "title": "Trial 5 (17.8 min \u00b7 37 NFE)",
+    "real_duration_s": 1067.6,
+    "video_duration_s": 66.8,
+    "speedup": "16x",
+    "width": 962,
+    "height": 396,
+    "fps": 20,
+    "bytes": 4203451,
+    "encode_s": 14.5
+  }
+]
