@@ -3,7 +3,7 @@
 > *What if robots could read the world as code?*
 
 Project website for **Robot Manipulation without Visual Tokens**  
-Qikang Zhang\*, Wenhan Tang\*, Haoyi Zhang, Junjie Hu†
+Qikang Zhang, Haoyi Zhang, Wenhan Tang, Heteng Zhang, Tianzhuo Xu, Junjie Hu†
 
 ## Local Preview
 

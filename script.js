@@ -108,4 +108,29 @@
   }
 
   renderExplorer();
+
+  // Ensure all rollout videos autoplay, loop, and apply accelerated playback rate
+  document.querySelectorAll('#rollouts video').forEach(function (vid) {
+    vid.muted = true;
+    vid.loop = true;
+    const rate = parseFloat(vid.dataset.playbackRate);
+    const syncAndPlay = function () {
+      if (rate) {
+        try { vid.playbackRate = rate; } catch (e) {}
+      }
+      if (vid.paused) {
+        vid.play().catch(function () {});
+      }
+    };
+    vid.addEventListener('loadedmetadata', syncAndPlay);
+    vid.addEventListener('canplay', syncAndPlay);
+    vid.addEventListener('play', function () {
+      if (rate) {
+        try { vid.playbackRate = rate; } catch (e) {}
+      }
+    });
+    if (vid.readyState >= 1) {
+      syncAndPlay();
+    }
+  });
 })();
